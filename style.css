@@ -1,0 +1,137 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0e0c1d 0%, #080611 100%);
+  overflow: hidden;
+  perspective: 1000px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Loader container */
+.loader {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  transform-style: preserve-3d;
+  animation: spinScene 8s linear infinite;
+}
+
+/* Base ring style */
+.ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* Each ring has a unique color, rotation, and animation */
+.ring1 {
+  border-bottom: 6px solid #ff006e;
+  transform: rotateX(35deg) rotateY(-45deg);
+  animation: rotate1 1.8s linear infinite;
+  filter: drop-shadow(0 0 8px #ff006e);
+}
+
+.ring2 {
+  border-right: 6px solid #00f5d4;
+  transform: rotateX(60deg) rotateY(20deg);
+  animation: rotate2 1.6s linear infinite;
+  filter: drop-shadow(0 0 8px #00f5d4);
+}
+
+.ring3 {
+  border-top: 6px solid #9b5de5;
+  transform: rotateX(50deg) rotateY(70deg);
+  animation: rotate3 2s linear infinite;
+  filter: drop-shadow(0 0 8px #9b5de5);
+}
+
+.ring4 {
+  border-left: 6px solid #f9c80e;
+  transform: rotateX(-55deg) rotateY(40deg);
+  animation: rotate4 1.4s linear infinite;
+  filter: drop-shadow(0 0 8px #f9c80e);
+}
+
+/* Subtle lighting animation */
+@keyframes spinScene {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
+
+/* Individual rotations */
+@keyframes rotate1 {
+  to {
+    transform: rotateX(35deg) rotateY(-45deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotate2 {
+  to {
+    transform: rotateX(60deg) rotateY(20deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotate3 {
+  to {
+    transform: rotateX(50deg) rotateY(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotate4 {
+  to {
+    transform: rotateX(-55deg) rotateY(40deg) rotateZ(360deg);
+  }
+}
+
+/* Responsive scaling */
+@media (max-width: 600px) {
+  .loader {
+    width: 80px;
+    height: 80px;
+  }
+  .ring {
+    border-width: 4px;
+  }
+}
+
+/* Subtle glow reflection on background */
+body::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(
+    rgba(255, 0, 110, 0.3),
+    rgba(0, 245, 212, 0.2),
+    transparent 70%
+  );
+  filter: blur(80px);
+  animation: glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    transform: translateY(20px) scale(1);
+  }
+  100% {
+    transform: translateY(-20px) scale(1.2);
+  }
+}
